@@ -8,7 +8,7 @@
 
 *One HTML file. No build step, no dependencies, no tracking, no sign-up.*
 
-[Read it →](https://your-username.github.io/foothold/)
+[Read it →](https://optimizationmatters.github.io/foothold/)
 
 </div>
 
@@ -44,7 +44,7 @@ Open `index.html` in a browser and it works. That's the whole install.
 ## Run it
 
 ```bash
-git clone https://github.com/your-username/foothold.git
+git clone https://github.com/optimizationmatters/foothold.git
 cd foothold
 open index.html          # or: python3 -m http.server 8000
 ```
