@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foothold — A Founder's Field Guide</title>
+<meta name="description" content="Foothold is a free, open-source interactive primer for first-time founders: idea validation, market sizing, startup metrics, the pitch deck, incorporation and entity choice (Delaware C-corp vs LLC), QSBS, and fundraising — with a 90-term glossary.">
+<meta name="author" content="Foothold contributors">
+<meta property="og:title" content="Foothold — A Founder's Field Guide">
+<meta property="og:description" content="Get a foothold. From raw idea to investor-ready pitch — free, open source, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23161C30'/%3E%3Cpath d='M5.5 19.5h5v-4h5v-4h5' stroke='%23FBFBF7' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='20.5' cy='11.5' r='2.6' fill='%23FFD84A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFBF7;
+    --grid:#E8E8DF;
+    --ink:#161C30;
+    --slate:#5C647A;
+    --pen:#2743E0;
+    --pen-soft:#E4E9FD;
+    --hi:#FFD84A;
+    --hi-soft:#FFF3C4;
+    --ok:#12805C;
+    --card:#FFFFFF;
+    --line:#D8D8CC;
+    --radius:14px;
+    --shadow:0 2px 10px rgba(22,28,48,.07), 0 12px 30px rgba(22,28,48,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px;
+    line-height:1.6;
+    font-size:16px;
+  }
+  ::selection{background:var(--hi);color:var(--ink)}
+  a{color:var(--pen)}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:4px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top nav ---------- */
+  nav.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,251,247,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1.5px solid var(--line);
+  }
+  nav.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+  .brand{
+    font-family:'Fraunces',serif;font-weight:900;font-size:1.15rem;letter-spacing:-.015em;
+    white-space:nowrap;display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;
+  }
+  .brand .logomark{flex-shrink:0;display:block}
+  .brand .dot{color:var(--pen)}
+  .brand-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--slate);border-left:1.5px solid var(--line);
+    padding-left:12px;margin-left:2px;white-space:nowrap;
+  }
+  @media(max-width:820px){.brand-tag{display:none}}
+  .navlinks{display:flex;gap:2px;margin-left:auto;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .navlinks a{
+    text-decoration:none;color:var(--slate);font-size:.82rem;font-weight:600;
+    padding:7px 11px;border-radius:8px;white-space:nowrap;
+  }
+  .navlinks a:hover{color:var(--ink);background:var(--hi-soft)}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--pen);
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:900;letter-spacing:-.02em;
+    font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;margin:14px 0 20px;
+  }
+  h1 em{font-style:italic;font-weight:600}
+  .mark{
+    background:linear-gradient(180deg, transparent 55%, var(--hi) 55%, var(--hi) 92%, transparent 92%);
+    padding:0 .08em;
+  }
+  .hero p.lede{max-width:620px;font-size:1.12rem;color:var(--slate)}
+  .hero-cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;border:2px solid var(--ink);border-radius:999px;
+    padding:11px 22px;font-weight:600;font-size:.92rem;text-decoration:none;color:var(--ink);
+    background:var(--card);transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:3px 4px 0 var(--ink)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{box-shadow:3px 4px 0 var(--pen)}
+  .hero-doodle{
+    position:absolute;right:-30px;top:40px;width:340px;opacity:.9;pointer-events:none;
+    display:none;
+  }
+  @media(min-width:960px){.hero-doodle{display:block}}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:64px 0}
+  .stage-tag{
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .stage-tag .num{
+    font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:.8rem;
+    background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:6px;
+  }
+  .stage-tag .lab{
+    font-family:'IBM Plex Mono',monospace;font-size:.75rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--slate);
+  }
+  .jurisdiction-badge{
+    display:inline-flex;align-items:center;gap:6px;margin-left:4px;
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;
+    letter-spacing:.06em;color:#8A5A00;background:#FFF3D6;border:1px solid #F2C879;
+    padding:4px 10px;border-radius:20px;
+  }
+  .jurisdiction-badge svg{flex-shrink:0}
+  .jurisdiction-note{
+    max-width:640px;font-size:.85rem;color:var(--slate);background:var(--paper);
+    border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;margin-bottom:28px;
+  }
+  .jurisdiction-note b{color:var(--ink)}
+  h2{
+    font-family:'Fraunces',serif;font-weight:900;letter-spacing:-.015em;
+    font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12;margin-bottom:12px;
+  }
+  .section-lede{max-width:640px;color:var(--slate);margin-bottom:34px}
+  .section-lede strong{color:var(--ink)}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:18px}
+  .grid.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .grid.c3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .card h3{font-size:1.02rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .card p{font-size:.9rem;color:var(--slate)}
+  .card p strong{color:var(--ink)}
+  .pill{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:600;
+    letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--pen-soft);color:var(--pen);
+    text-transform:uppercase;
+  }
+  .pill.warn{background:#FDE8E4;color:#B2402B}
+  .pill.good{background:#DCF3EA;color:var(--ok)}
+
+  /* ---------- accordion ---------- */
+  .acc{border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+  .acc-item + .acc-item{border-top:1.5px solid var(--line)}
+  .acc-btn{
+    width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+    background:none;border:none;padding:18px 20px;font-size:.98rem;font-weight:600;color:var(--ink);
+  }
+  .acc-btn:hover{background:var(--hi-soft)}
+  .acc-btn .chev{margin-left:auto;transition:transform .2s ease;color:var(--pen);flex-shrink:0}
+  .acc-item.open .chev{transform:rotate(90deg)}
+  .acc-btn .qnum{
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--pen);
+    border:1.5px solid var(--pen);border-radius:6px;padding:2px 7px;flex-shrink:0;
+  }
+  .acc-body{display:none;padding:0 20px 20px 20px;color:var(--slate);font-size:.92rem}
+  .acc-body strong{color:var(--ink)}
+  .acc-item.open .acc-body{display:block}
+  .acc-body .example{
+    margin-top:10px;background:var(--hi-soft);border-left:3px solid var(--hi);
+    padding:10px 14px;border-radius:0 8px 8px 0;font-size:.87rem;color:var(--ink);
+  }
+
+  /* ---------- napkin calculator (signature) ---------- */
+  .napkin-zone{display:grid;gap:28px;grid-template-columns:1fr;align-items:start}
+  @media(min-width:900px){.napkin-zone{grid-template-columns:1.05fr .95fr}}
+  .napkin{
+    background:#FFFEF9;
+    border-radius:6px;
+    padding:30px 28px 26px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(22,28,48,.12), 0 14px 34px rgba(22,28,48,.12);
+    border:1px dashed #C9C4A9;
+    transform:rotate(-.6deg);
+  }
+  .napkin::before{
+    content:"NAPKIN MATH";
+    position:absolute;top:-13px;left:22px;background:var(--hi);color:var(--ink);
+    font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:600;letter-spacing:.14em;
+    padding:4px 12px;border-radius:4px;transform:rotate(-1.5deg);
+  }
+  .napkin h3{font-family:'Fraunces',serif;font-weight:900;font-size:1.25rem;margin-bottom:4px}
+  .napkin .sub{font-size:.82rem;color:var(--slate);margin-bottom:20px}
+  .n-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .n-row label{font-size:.85rem;font-weight:600;flex:1 1 190px}
+  .n-row label small{display:block;font-weight:400;color:var(--slate);font-size:.74rem}
+  .n-row input[type=range]{flex:1 1 140px;accent-color:var(--pen)}
+  .n-val{
+    font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:600;color:var(--pen);
+    min-width:92px;text-align:right;
+  }
+  .n-out{margin-top:20px;border-top:2px dashed #C9C4A9;padding-top:16px}
+  .funnel-bar{height:44px;border-radius:8px;display:flex;align-items:center;padding:0 16px;margin-bottom:10px;
+    color:#fff;font-weight:600;font-size:.85rem;transition:width .35s ease;min-width:210px;white-space:nowrap}
+  .funnel-bar .amt{font-family:'IBM Plex Mono',monospace;margin-left:auto;font-size:.9rem}
+  .fb-tam{background:var(--ink);width:100%}
+  .fb-sam{background:var(--pen);width:72%}
+  .fb-som{background:var(--ok);width:40%}
+  .n-note{font-size:.78rem;color:var(--slate);margin-top:8px;font-style:italic}
+  .method-cards .card{margin-bottom:14px}
+  .method-cards .card h3 .pill{margin-left:auto}
+
+  /* ---------- metric cards ---------- */
+  .metric{position:relative;overflow:hidden}
+  .metric .formula{
+    font-family:'IBM Plex Mono',monospace;font-size:.78rem;background:var(--paper);
+    border:1.5px dashed var(--line);border-radius:8px;padding:8px 12px;margin:10px 0;color:var(--ink);
+  }
+  .metric .bench{font-size:.78rem;color:var(--ok);font-weight:600}
+
+  /* ---------- NRR slider ---------- */
+  .nrr-box{margin-top:26px}
+  .nrr-controls{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}
+  .nrr-controls .ctrl{flex:1 1 240px}
+  .nrr-controls label{font-size:.85rem;font-weight:600;display:flex;justify-content:space-between}
+  .nrr-controls input{width:100%;accent-color:var(--pen)}
+  .nrr-readout{font-family:'IBM Plex Mono',monospace;font-size:.95rem;margin-top:6px}
+  .nrr-readout b{font-size:1.35rem;color:var(--pen)}
+  .nrr-bars{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:14px}
+  .nrr-bars .bar{flex:1;background:var(--pen);border-radius:6px 6px 0 0;position:relative;min-height:6px;transition:height .3s ease}
+  .nrr-bars .bar span{
+    position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--slate);white-space:nowrap}
+  .nrr-verdict{margin-top:10px;font-size:.85rem}
+
+  /* ---------- pitch deck builder ---------- */
+  .deck-progress{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+  .deck-progress .track{flex:1 1 240px;height:10px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+  .deck-progress .fill{height:100%;width:0;background:var(--pen);border-radius:999px;transition:width .3s ease}
+  .deck-progress .count{font-family:'IBM Plex Mono',monospace;font-size:.82rem;font-weight:600}
+  .slides{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .slide-tile{
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;
+    text-align:left;transition:transform .12s ease, box-shadow .12s ease;position:relative;
+  }
+  .slide-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .slide-tile .snum{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--slate)}
+  .slide-tile h4{font-size:.95rem;margin:4px 0 4px}
+  .slide-tile .hint{font-size:.78rem;color:var(--slate)}
+  .slide-tile.done{border-color:var(--ok);background:#F2FBF7}
+  .slide-tile.done::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--ok);font-weight:700}
+  /* modal */
+  .modal-back{position:fixed;inset:0;background:rgba(22,28,48,.5);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+  .modal-back.show{display:flex}
+  .modal{background:var(--card);border-radius:16px;max-width:560px;width:100%;padding:28px;max-height:85vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal .snum{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--pen)}
+  .modal h3{font-family:'Fraunces',serif;font-weight:900;font-size:1.4rem;margin:4px 0 12px}
+  .modal h5{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin:16px 0 6px}
+  .modal ul{padding-left:20px;font-size:.9rem;color:var(--ink)}
+  .modal ul li{margin-bottom:5px}
+  .modal .mistake{color:#B2402B}
+  .modal-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .btn.small{padding:8px 16px;font-size:.82rem}
+  .btn.ghost{border-color:var(--line);color:var(--slate)}
+
+  /* ---------- fundraising timeline ---------- */
+  .rounds{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .round{
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px;
+  }
+  .round h4{font-family:'Fraunces',serif;font-weight:900;font-size:1.15rem}
+  .round .amt{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--pen);font-weight:600;margin-bottom:8px}
+  .round p{font-size:.83rem;color:var(--slate)}
+  .round .proves{margin-top:10px;font-size:.78rem;background:var(--hi-soft);border-radius:8px;padding:8px 10px;color:var(--ink)}
+  .round .proves b{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;display:block;color:var(--slate)}
+
+
+  /* ---------- entity comparison ---------- */
+  .cmp-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+  table.cmp{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+  table.cmp th,table.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmp thead th{
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--slate);background:var(--paper);font-weight:600;
+  }
+  table.cmp tbody th{font-weight:600;color:var(--ink);width:26%}
+  table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:none}
+  table.cmp td.yes{color:var(--ok);font-weight:600}
+  table.cmp td.no{color:#B3261E;font-weight:600}
+  .verdict-row td{background:var(--hi-soft);font-weight:600;color:var(--ink)}
+
+  /* ---------- QSBS tiers ---------- */
+  .tiers{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:18px 0}
+  .tier{
+    border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);
+    padding:16px;text-align:center;box-shadow:var(--shadow);
+  }
+  .tier .yrs{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .tier .pct{font-family:'Fraunces',serif;font-weight:900;font-size:2rem;line-height:1.1;margin:6px 0;color:var(--ink)}
+  .tier.full .pct{color:var(--ok)}
+  .tier p{font-size:.82rem;color:var(--slate);margin:0}
+  .warnbox{
+    border-left:4px solid #B3261E;background:#FDF1F0;border-radius:8px;
+    padding:14px 16px;font-size:.9rem;margin-top:16px;
+  }
+  .warnbox b{color:#B3261E}
+  .checklist{list-style:none;display:grid;gap:10px;margin-top:6px}
+  .checklist li{position:relative;padding-left:30px;font-size:.92rem;color:var(--slate)}
+  .checklist li b{color:var(--ink)}
+  .checklist li::before{
+    content:'';position:absolute;left:0;top:5px;width:16px;height:16px;
+    border:2px solid var(--pen);border-radius:4px;
+  }
+  .deadline{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.72rem;
+    background:var(--hi);color:var(--ink);padding:2px 7px;border-radius:5px;font-weight:600;margin-left:6px;
+  }
+
+  /* ---------- glossary ---------- */
+  .glossary-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+  .search-wrap{position:relative;flex:1 1 260px}
+  .search-wrap input{
+    width:100%;padding:12px 16px 12px 42px;border:2px solid var(--ink);border-radius:999px;
+    font-size:.95rem;font-family:inherit;background:var(--card);color:var(--ink);
+  }
+  .search-wrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--slate)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+    padding:7px 14px;font-size:.78rem;font-weight:600;color:var(--slate);
+  }
+  .chip:hover{border-color:var(--pen);color:var(--pen)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .gloss-count{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--slate);margin-bottom:14px}
+  .gloss-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .term{
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;
+  }
+  .term h4{font-size:.98rem;display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+  .term .cat{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.06em;color:var(--pen);background:var(--pen-soft);border-radius:999px;padding:3px 8px;white-space:nowrap;flex-shrink:0;margin-top:2px}
+  .term p{font-size:.84rem;color:var(--slate);margin-top:6px}
+  .term p b{color:var(--ink)}
+  .no-results{padding:30px;text-align:center;color:var(--slate);font-size:.9rem;display:none}
+
+  /* ---------- flashcard ---------- */
+  .flash-zone{margin-top:40px;display:grid;gap:24px;grid-template-columns:1fr;align-items:center}
+  @media(min-width:820px){.flash-zone{grid-template-columns:.8fr 1.2fr}}
+  .flash-copy h3{font-family:'Fraunces',serif;font-weight:900;font-size:1.5rem;margin-bottom:8px}
+  .flash-copy p{color:var(--slate);font-size:.92rem}
+  .flashcard{
+    perspective:1200px;height:230px;cursor:pointer;
+  }
+  .flash-inner{
+    position:relative;width:100%;height:100%;transition:transform .5s ease;transform-style:preserve-3d;
+  }
+  .flashcard.flipped .flash-inner{transform:rotateY(180deg)}
+  .flash-face{
+    position:absolute;inset:0;border-radius:16px;padding:26px;
+    backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;
+    border:2px solid var(--ink);box-shadow:5px 6px 0 var(--ink);background:var(--card);
+  }
+  .flash-face.front h4{font-family:'Fraunces',serif;font-weight:900;font-size:1.7rem}
+  .flash-face .tap{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;color:var(--slate);text-transform:uppercase;margin-top:14px}
+  .flash-face.back{transform:rotateY(180deg);background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .flash-face.back p{font-size:.92rem;line-height:1.55}
+  .flash-nav{display:flex;gap:10px;margin-top:14px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1.5px solid var(--line);padding:40px 0 60px;margin-top:40px;color:var(--slate);font-size:.85rem}
+  footer .brand{font-size:1rem;margin-bottom:8px}
+
+  /* misc */
+  .divider-quote{
+    margin:0 auto;max-width:760px;text-align:center;padding:40px 24px;
+  }
+  .divider-quote p{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:clamp(1.2rem,2.6vw,1.7rem);
+    line-height:1.4;color:var(--ink);
+  }
+  .divider-quote span{display:block;margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-style:normal}
+</style>
+</head>
+<body id="top">
+
+<nav class="top" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="logomark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#161C30"/><path d="M5.5 19.5h5v-4h5v-4h5" stroke="#FBFBF7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="11.5" r="2.6" fill="#FFD84A"/><circle cx="10.5" cy="15.5" r="1.7" fill="#2743E0"/></svg>Foothold<span class="dot">.</span></a>
+    <span class="brand-tag">Founder's field guide</span>
+    <div class="navlinks">
+      <a href="#ideation">Ideation</a>
+      <a href="#validate">Validation</a>
+      <a href="#market">Market sizing</a>
+      <a href="#model">Metrics</a>
+      <a href="#pitch">Pitch deck</a>
+      <a href="#incorporate">Company setup</a>
+      <a href="#raise">Fundraising</a>
+      <a href="#glossary">Glossary</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Foothold · A free, interactive primer</div>
+    <h1>Every company starts as <em>a scribble</em> on <span class="mark">a napkin.</span></h1>
+    <p class="lede" style="font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--ink);margin-bottom:10px">Foothold is where you get your first one.</p>
+    <p class="lede">This guide walks you from raw idea to investor-ready pitch — the same path every founder travels. Idea, validation, market sizing, metrics, the deck, <strong>how to actually incorporate</strong>, and the raise. No jargon left unexplained, no step skipped. Play with the tools, flip the cards, and steal the checklists.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#ideation">Start the journey</a>
+      <a class="btn" href="#glossary">Jump to the glossary</a>
+    </div>
+  </div>
+  <svg class="hero-doodle" viewBox="0 0 340 300" fill="none" aria-hidden="true">
+    <rect x="30" y="30" width="280" height="220" rx="10" fill="#FFFEF9" stroke="#C9C4A9" stroke-dasharray="6 5" transform="rotate(3 170 140)"/>
+    <text x="70" y="90" font-family="Fraunces, serif" font-style="italic" font-weight="600" font-size="20" fill="#161C30" transform="rotate(3 170 140)">idea →</text>
+    <text x="70" y="130" font-family="Fraunces, serif" font-style="italic" font-weight="600" font-size="20" fill="#2743E0" transform="rotate(3 170 140)">customers →</text>
+    <text x="70" y="170" font-family="Fraunces, serif" font-style="italic" font-weight="600" font-size="20" fill="#12805C" transform="rotate(3 170 140)">revenue →</text>
+    <text x="70" y="212" font-family="Fraunces, serif" font-style="italic" font-weight="900" font-size="24" fill="#161C30" transform="rotate(3 170 140)">a company.</text>
+  </svg>
+</header>
+
+<!-- ================= STAGE 1: IDEATION ================= -->
+<section id="ideation">
+  <div class="wrap">
+    <div class="stage-tag"><span class="num">STAGE 01</span><span class="lab">Ideation</span></div>
+    <h2>Good ideas are found, not invented.</h2>
+    <p class="section-lede">The strongest startups begin with a <strong>problem</strong>, not a product. Your job at this stage is to find a problem that is painful, frequent, and badly solved — and a specific group of people who would pay to make it go away.</p>
+
+    <div class="grid c3">
+      <div class="card">
+        <h3><span class="pill">Test 1</span> Painful</h3>
+        <p>Is this a <strong>hair-on-fire problem</strong> or a mild annoyance? People pay to extinguish fires. They tolerate annoyances forever. Ask: what does this problem cost them in money, time, or risk — per week?</p>
+      </div>
+      <div class="card">
+        <h3><span class="pill">Test 2</span> Frequent</h3>
+        <p>Problems that recur <strong>daily or weekly</strong> build habits and recurring revenue. A problem felt once a year is a hard business, no matter how painful it is in the moment.</p>
+      </div>
+      <div class="card">
+        <h3><span class="pill">Test 3</span> Badly solved</h3>
+        <p>The best signal: people already <strong>hack together a solution</strong> — spreadsheets, sticky notes, a person whose whole job is the workaround. Existing hacks prove demand; their clumsiness proves the opening.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:34px">
+      <div class="acc" id="ideation-acc">
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false"><span class="qnum">Q1</span> Who exactly has this problem? (Define your ICP)
+            <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="acc-body">
+            <p>Your <strong>ICP (Ideal Customer Profile)</strong> is a precise description of the customer most likely to buy, succeed, and expand. "Small businesses" is not an ICP. A real ICP names size, industry, geography, a specific pain, and a reason they'll act now.</p>
+            <div class="example"><strong>Weak:</strong> "Restaurants." <strong>Strong:</strong> "Independent restaurants with 2–10 locations in North America that schedule staff in spreadsheets and lose 3–8% of food purchases to waste."</div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false"><span class="qnum">Q2</span> Why hasn't someone already solved it?
+            <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="acc-body">
+            <p>Every good idea has a reason it's still available. The best answers are structural: <strong>the enabling technology just arrived</strong>, incumbents' business models forbid the play, or the market was too small until a recent shift. If your only answer is "nobody thought of it," dig deeper — someone did, and something stopped them.</p>
+            <div class="example">This is the <strong>"why now"</strong> question — one of the most important slides in any pitch. A great why-now names a specific change in the last 18–36 months.</div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false"><span class="qnum">Q3</span> Why are YOU the one to solve it? (Founder–market fit)
+            <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="acc-body">
+            <p><strong>Founder–market fit</strong> means you have an unfair advantage in this specific market: years inside the industry, rare technical skill, an existing network of buyers, or a lived version of the problem. Investors pattern-match founders to markets — make the match obvious.</p>
+            <div class="example">Unfair advantages compound: domain relationships become your first customers, and credibility becomes trust you don't have to earn twice.</div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false"><span class="qnum">Q4</span> Is the market big enough to matter?
+            <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="acc-body">
+            <p>A great product in a tiny market makes a nice small business — which is a fine outcome, unless you plan to raise venture capital, which needs outcomes 100x its money. Estimate market size honestly at this stage (Stage 03 shows you how) and decide which game you're playing <strong>before</strong> you raise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-quote">
+  <p>"Fall in love with the problem, not the solution."</p>
+  <span>The single most repeated (and most ignored) advice in startups</span>
+</div>
+
+<!-- ================= STAGE 2: VALIDATION ================= -->
+<section id="validate">
+  <div class="wrap">
+    <div class="stage-tag"><span class="num">STAGE 02</span><span class="lab">Validation</span></div>
+    <h2>Turn beliefs into experiments.</h2>
+    <p class="section-lede">Every idea is a stack of guesses. Validation is the discipline of writing each guess down as a <strong>hypothesis</strong>, designing the cheapest experiment that could prove it wrong, and deciding in advance what result kills it. Founders who skip this stage find out the truth later — for millions instead of hundreds.</p>
+
+    <div class="grid c2">
+      <div class="card">
+        <h3>The hypothesis format</h3>
+        <p>Write every assumption as: <strong>"We believe [specific customer] will [specific action] because [specific reason]. We'll know we're right if [measurable result] within [timeframe]."</strong> Vague beliefs can't be tested; this format forces precision.</p>
+        <div class="metric formula">We believe restaurant owners will pay $99/mo for auto-ordering because food waste costs them $800/mo. We're right if 5 of 20 demos convert to paid pilots in 30 days.</div>
+      </div>
+      <div class="card">
+        <h3>Kill criteria: decide the "no" in advance</h3>
+        <p><strong>Kill criteria</strong> are pre-agreed thresholds that trigger a pivot or shutdown of a hypothesis — set <em>before</em> the experiment runs, when you're still objective. They protect you from the strongest force in startups: a founder's ability to explain away bad news.</p>
+        <p style="margin-top:8px">Investors love seeing kill criteria. It signals you'll spend their money learning, not defending.</p>
+      </div>
+      <div class="card">
+        <h3>Cheap experiments, in order of cost</h3>
+        <p><strong>1. Problem interviews</strong> (free): 15–20 conversations about the problem — never pitch. <strong>2. Landing page + waitlist</strong> ($100): does anyone click "get early access"? <strong>3. Concierge MVP</strong> (your time): deliver the service manually before building software. <strong>4. Paid pilot / design partner</strong>: a real customer paying real money for a rough version.</p>
+      </div>
+      <div class="card">
+        <h3>What counts as evidence</h3>
+        <p>Ranked weakest to strongest: compliments &lt; survey answers &lt; sign-ups &lt; time spent &lt; a signed letter of intent &lt; <strong>money</strong>. People lie to be polite; wallets don't. A design partner paying even a discounted price beats a hundred "I'd totally use that."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STAGE 3: MARKET SIZING ================= -->
+<section id="market">
+  <div class="wrap">
+    <div class="stage-tag"><span class="num">STAGE 03</span><span class="lab">Market Sizing</span></div>
+    <h2>TAM, SAM, SOM — and the napkin that computes them.</h2>
+    <p class="section-lede"><strong>TAM</strong> is everyone who could ever buy. <strong>SAM</strong> is the slice your product and reach can actually serve. <strong>SOM</strong> is what you can realistically win in 3–5 years. Investors don't want big numbers — they want <strong>honest arithmetic</strong> they can check. Try it below.</p>
+
+    <div class="napkin-zone">
+      <div class="napkin">
+        <h3>The bottom-up calculator</h3>
+        <p class="sub">Bottom-up = countable customers × a real price. Drag the sliders to size your own market.</p>
+        <div class="n-row">
+          <label>Qualifying customers<small>Companies/people matching your ICP</small></label>
+          <input type="range" id="in-accounts" min="2" max="200" value="40" step="1" aria-label="Number of qualifying customers in thousands">
+          <span class="n-val" id="out-accounts">40,000</span>
+        </div>
+        <div class="n-row">
+          <label>Annual price (ACV)<small>What one customer pays per year</small></label>
+          <input type="range" id="in-acv" min="1" max="300" value="12" step="1" aria-label="Annual contract value in thousands of dollars">
+          <span class="n-val" id="out-acv">$12K</span>
+        </div>
+        <div class="n-row">
+          <label>Serviceable share<small>% you can reach with your product, team & geography</small></label>
+          <input type="range" id="in-sam" min="5" max="100" value="40" step="5" aria-label="Serviceable share percent">
+          <span class="n-val" id="out-sam">40%</span>
+        </div>
+        <div class="n-row">
+          <label>Realistic 5-yr capture<small>% of SAM you can win vs. competitors</small></label>
+          <input type="range" id="in-som" min="1" max="30" value="5" step="1" aria-label="Obtainable share percent">
+          <span class="n-val" id="out-som">5%</span>
+        </div>
+        <div class="n-out">
+          <div class="funnel-bar fb-tam" id="bar-tam">TAM <span class="amt" id="amt-tam">$480M</span></div>
+          <div class="funnel-bar fb-sam" id="bar-sam">SAM <span class="amt" id="amt-sam">$192M</span></div>
+          <div class="funnel-bar fb-som" id="bar-som">SOM <span class="amt" id="amt-som">$9.6M</span></div>
+          <p class="n-note" id="verdict">Venture-scale check: investors typically want TAM ≥ $1B and a believable path to $100M revenue.</p>
+        </div>
+      </div>
+
+      <div class="method-cards">
+        <div class="card">
+          <h3>Top-down <span class="pill">Fast</span></h3>
+          <p>Start from an analyst's market report ("the X market is $20B") and slice down to your segment. Quick and citable — but it only counts buyers analysts already see, and it invites the lazy claim "we just need 1%." <strong>Use it as a sanity check, never your primary number.</strong></p>
+        </div>
+        <div class="card">
+          <h3>Bottom-up <span class="pill good">Most trusted</span></h3>
+          <p><strong>Accounts × price.</strong> Every input is countable and falsifiable: how many companies match your ICP, what will each pay. This is the number sophisticated investors probe first — the napkin on the left computes it.</p>
+        </div>
+        <div class="card">
+          <h3>Value-pool <span class="pill warn">Narrative</span></h3>
+          <p>Size the value you create ("we save each customer $50K/yr; there are 100K of them") and claim a share of it. Powerful for markets that don't exist yet — but weakest alone. <strong>Layer it on top of bottom-up as your ceiling story, not your plan.</strong></p>
+        </div>
+        <div class="card">
+          <h3>Triangulate all three</h3>
+          <p>The winning move: show that two independent methods land in the same range, then present the value-pool number as upside. When the plan doesn't depend on the biggest number, every number becomes more believable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STAGE 4: BUSINESS MODEL & METRICS ================= -->
+<section id="model">
+  <div class="wrap">
+    <div class="stage-tag"><span class="num">STAGE 04</span><span class="lab">Business Model & Metrics</span></div>
+    <h2>Five numbers that run every startup.</h2>
+    <p class="section-lede">You don't need an MBA — you need fluency in a handful of metrics that describe whether your machine makes money. Learn these five and you can hold your own in any boardroom.</p>
+
+    <div class="grid c3">
+      <div class="card metric">
+        <h3>ARR</h3>
+        <p><strong>Annual Recurring Revenue.</strong> Subscription revenue normalized to a yearly figure — the core measure of a software company's size.</p>
+        <div class="formula">ARR = monthly recurring revenue × 12</div>
+        <p class="bench">Milestones investors watch: $1M (seed proof) → $10M (Series B territory)</p>
+      </div>
+      <div class="card metric">
+        <h3>ACV</h3>
+        <p><strong>Annual Contract Value.</strong> What one customer pays per year. ACV determines your entire sales motion: $1K ACV = self-serve; $100K+ = enterprise sales teams.</p>
+        <div class="formula">ACV = total contract value ÷ contract years</div>
+        <p class="bench">Rule of thumb: you need ~1,000 customers at $100K or ~100,000 at $1K to reach $100M</p>
+      </div>
+      <div class="card metric">
+        <h3>Gross margin</h3>
+        <p><strong>Revenue minus the cost of delivering it.</strong> Software runs 75–85%; services run 30–45%. High margin = every new dollar of revenue is nearly pure fuel.</p>
+        <div class="formula">GM = (revenue − cost of goods sold) ÷ revenue</div>
+        <p class="bench">Healthy SaaS: 70%+ blended</p>
+      </div>
+      <div class="card metric">
+        <h3>CAC & payback</h3>
+        <p><strong>Customer Acquisition Cost:</strong> total sales + marketing spend to win one customer. <strong>Payback</strong> is how many months of gross profit recover it.</p>
+        <div class="formula">Payback = CAC ÷ (monthly revenue per customer × GM)</div>
+        <p class="bench">Healthy: payback under 18 months</p>
+      </div>
+      <div class="card metric">
+        <h3>NRR</h3>
+        <p><strong>Net Revenue Retention.</strong> Revenue from last year's customers today — expansion minus churn. Above 100% means your existing base grows even with zero new sales.</p>
+        <div class="formula">NRR = (starting ARR + expansion − churn) ÷ starting ARR</div>
+        <p class="bench">Good: 110% · Great: 130%+</p>
+      </div>
+      <div class="card metric">
+        <h3>Burn & runway</h3>
+        <p><strong>Burn</strong> is cash lost per month; <strong>runway</strong> is months until the bank account hits zero. Every raise should buy 18–24 months of runway to the next milestone.</p>
+        <div class="formula">Runway = cash in bank ÷ monthly net burn</div>
+        <p class="bench">Raise when you have 6+ months left — never at zero</p>
+      </div>
+    </div>
+
+    <div class="card nrr-box">
+      <h3>Play with it: the compounding power of NRR</h3>
+      <p style="font-size:.9rem;color:var(--slate)">Start with $1M ARR and add <b style="color:var(--ink)">zero new customers</b>. Drag the slider and watch what retention alone does over five years.</p>
+      <div class="nrr-controls">
+        <div class="ctrl">
+          <label>Net revenue retention <span id="nrr-val">110%</span></label>
+          <input type="range" id="in-nrr" min="70" max="150" value="110" step="5" aria-label="Net revenue retention percent">
+        </div>
+        <div class="nrr-readout">Year-5 ARR from today's customers alone: <b id="nrr-out">$1.61M</b></div>
+      </div>
+      <div class="nrr-bars" id="nrr-bars" aria-hidden="true"></div>
+      <p class="nrr-verdict" id="nrr-verdict"></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider-quote">
+  <p>"A pitch deck is not a description of your company. It's an argument for why it will be enormous."</p>
+  <span>Keep every slide serving that argument</span>
+</div>
+
+<!-- ================= STAGE 5: PITCH DECK ================= -->
+<section id="pitch">
+  <div class="wrap">
+    <div class="stage-tag"><span class="num">STAGE 05</span><span class="lab">Pitch Creation</span></div>
+    <h2>The 12-slide pitch, slide by slide.</h2>
+    <p class="section-lede">Nearly every successful seed deck follows this skeleton. Click any slide to see exactly what belongs on it — and the mistake most founders make. Mark slides done as you draft yours.</p>
+
+    <div class="deck-progress">
+      <span class="count" id="deck-count">0 / 12 drafted</span>
+      <div class="track"><div class="fill" id="deck-fill"></div></div>
+      <button class="btn small ghost" id="deck-reset" type="button">Reset</button>
+    </div>
+    <div class="slides" id="slides"></div>
+  </div>
+</section>
+
+<!-- slide modal -->
+<div class="modal-back" id="modal-back" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="snum" id="modal-num"></div>
+    <h3 id="modal-title"></h3>
+    <h5>What belongs here</h5>
+    <ul id="modal-include"></ul>
+    <h5>The common mistake</h5>
+    <ul><li class="mistake" id="modal-mistake"></li></ul>
+    <div class="modal-actions">
+      <button class="btn small primary" id="modal-done" type="button">Mark as drafted</button>
+      <button class="btn small ghost" id="modal-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= STAGE 6: COMPANY SETUP ================= -->
+<section id="incorporate">
+  <div class="wrap">
+    <div class="stage-tag">
+      <span class="num">STAGE 06</span><span class="lab">Company setup</span>
+      <span class="jurisdiction-badge" title="This section describes United States law only">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1l6 3v4c0 4-2.6 6.6-6 7-3.4-.4-6-3-6-7V4l6-3z" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M8 5v3.4M8 10.6h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        US-SPECIFIC
+      </span>
+    </div>
+    <h2>Pick the wrapper before you pick the investors.</h2>
+    <p class="section-lede">Entity choice looks like paperwork and behaves like strategy. The structure you file on day one determines who can legally invest, how you can pay a team, and how much of your own exit you keep. Some of these doors close permanently — or restart a clock you can't rewind. <strong>Decide deliberately, then stop thinking about it.</strong></p>
+    <div class="jurisdiction-note">⚠️ <b>This entire section describes United States law</b> — entity types, VC norms, and the QSBS tax rule are all US-specific. If you're incorporating outside the US, the concepts (why VCs avoid pass-through entities, why a stable jurisdiction matters) largely transfer, but the specific structures, forms, and tax code sections do not. Non-US contributions are welcome — see the README.</div>
+
+    <div class="grid c3">
+      <div class="card">
+        <h3><span class="pill">Form</span> C-corporation</h3>
+        <p>A separate taxpayer from its owners. Profits are taxed at the company level, then again when distributed — <strong>double taxation</strong>. That penalty is close to irrelevant for a startup that reinvests everything and exits by selling stock, which is why it's the venture default.</p>
+      </div>
+      <div class="card">
+        <h3><span class="pill">Form</span> LLC</h3>
+        <p>Liability protection with <strong>pass-through</strong> taxation — profits land directly on the owners' personal returns via a K-1, untaxed at the entity level. Excellent for a business that generates cash its owners want in hand. Structurally incompatible with venture funding.</p>
+      </div>
+      <div class="card">
+        <h3><span class="pill">Election</span> S-corporation</h3>
+        <p>Not an entity type but a tax election layered on a corporation: pass-through treatment, corporate form. Capped at 100 shareholders, <strong>one class of stock</strong>, US-resident individuals only. Every one of those limits collides with a priced round.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 14px">The comparison that actually decides it</h3>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>What you need</th><th>C-corporation</th><th>LLC</th><th>S-corporation</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Institutional VC can invest</th><td class="yes">Yes</td><td class="no">Effectively no</td><td class="no">No — funds are partnerships and can't hold S-corp stock</td></tr>
+          <tr><th>Preferred stock (liquidation preference, protective rights)</th><td class="yes">Standard</td><td>Must be drafted from scratch as "preferred units"</td><td class="no">Barred — one class of stock only</td></tr>
+          <tr><th>Stock options for employees (ISOs)</th><td class="yes">Yes</td><td class="no">No — profits interests only</td><td>Limited by shareholder rules</td></tr>
+          <tr><th>QSBS tax exclusion on exit</th><td class="yes">Available</td><td class="no">Never</td><td class="no">Never</td></tr>
+          <tr><th>Entity-level tax</th><td class="no">Yes — double taxation on distributions</td><td class="yes">None</td><td class="yes">None</td></tr>
+          <tr><th>Foreign or non-resident owners</th><td class="yes">Unrestricted</td><td>Allowed, but creates US filing obligations</td><td class="no">Prohibited</td></tr>
+          <tr><th>Annual cost and complexity</th><td>Higher — franchise tax, formalities, 409A</td><td class="yes">Lower</td><td>Moderate</td></tr>
+          <tr><th>IPO or stock-for-stock acquisition</th><td class="yes">Works</td><td class="no">Requires restructuring first</td><td>Terminates on the first institutional buyer</td></tr>
+          <tr class="verdict-row"><td><b>Choose it when</b></td><td>You intend to raise venture capital and exit by selling the company</td><td>The business throws off cash the owners want to take home</td><td>A profitable, closely held small business minimizing self-employment tax</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-lede" style="margin-top:16px">Read the table honestly and the real question surfaces: <strong>are you building a company you will sell, or a business you will own?</strong> Both are legitimate. Only one of them needs a C-corp, and choosing the wrong wrapper for the game you're actually playing costs real money either way.</p>
+
+    <h3 style="margin:34px 0 14px">Why VCs won't fund an LLC — five structural reasons</h3>
+    <p class="section-lede">This is not a preference a general partner weighs. In most cases they are barred by the tax position of their own investors, so a warm intro and a hot round will not move it. There is nothing to persuade.</p>
+
+    <div class="acc" id="llc-acc">
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="qnum">R1</span> It poisons the fund's own investors
+          <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body">
+          <p>A VC fund is itself a pass-through partnership, so whatever tax character flows in flows straight out to its limited partners. Two kinds of LP break on contact with an operating LLC. <strong>Tax-exempt LPs</strong> — endowments, pensions, foundations — receive active business income as <strong>UBTI</strong> (unrelated business taxable income), which is taxable and defeats the point of being tax-exempt. <strong>Foreign LPs</strong> receive <strong>ECI</strong> (effectively connected income), which deems them engaged in a US trade or business and drags them into US tax filings and withholding.</p>
+          <div class="example">This is what "blocker" means: a C-corp <strong>blocks</strong> the character of income from reaching the LP, converting active business income into passive shareholder returns. It is the single largest reason the C-corp is non-negotiable.</div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="qnum">R2</span> K-1 season breaks the fund's reporting
+          <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body">
+          <p>A fund can't issue K-1s to its own investors until every portfolio company's K-1 arrives. LLC portfolio companies file late, often on extension, often with state-level detail that forces the fund into composite filings in a dozen states. <strong>One LLC in a portfolio of C-corps delays the entire reporting cycle.</strong> In practice the fund's CFO objects before the lawyer does.</p>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="qnum">R3</span> You can't compensate a team properly
+          <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body">
+          <p>LLCs cannot issue <strong>ISOs</strong>. The substitute is a <strong>profits interest</strong>, which grants a share of future value only — and turns the recipient into a partner, meaning they can no longer be a W-2 employee. No payroll withholding, self-employment tax instead, quarterly estimated payments, and a K-1 at year end.</p>
+          <div class="example">Try recruiting a senior engineer away from a competitor by explaining that. It is a structural hiring disadvantage that compounds with every offer — and an investor underwriting your hiring plan can see it immediately.</div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="qnum">R4</span> Every right has to be invented from scratch
+          <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body">
+          <p>Preferred stock is a corporate-law construct with decades of case law defining what each term means when it's disputed, and standard model documents that make a clean round routine. An LLC has none of that: liquidation preference, anti-dilution, protective provisions and drag-along must all be drafted into a bespoke operating agreement with no precedent telling you how a court will read it. <strong>Deal cost rises materially and the timeline stretches by weeks.</strong></p>
+          <div class="example">Worse for the investor: Delaware's LLC Act permits an operating agreement to <strong>eliminate fiduciary duties</strong> entirely. Corporate directors owe them mandatorily. Minority investors want those duties non-waivable — especially when a strategic or founder bloc holds control.</div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="qnum">R5</span> The exit doesn't work
+          <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="acc-body">
+          <p>An IPO requires a corporation. A tax-free reorganization — an acquirer paying in its own stock, the structure behind most large strategic acquisitions — requires corporate stock on both sides. An LLC forces either a fully taxable deal or a restructuring at the worst possible moment: mid-diligence, with leverage against you.</p>
+          <div class="example"><strong>The exception, so you know it exists:</strong> funds do invest in LLCs through <strong>blocker corporations</strong> and Up-C structures. Standard in private equity and real estate; almost never worth it at seed, since the blocker reintroduces corporate-level tax anyway and you've paid extra to end up where a plain C-corp would have put you for free.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 14px">Why Delaware — and when it isn't obvious</h3>
+    <div class="grid c2">
+      <div class="card">
+        <h3>The real reason</h3>
+        <p>Not tax breaks — Delaware has no special rate for you. It's <strong>predictability</strong>: the most developed corporate statute in the US, a specialist business court with no juries and fast rulings, and financing documents every investor's counsel can read without billing you to learn a new state's law. Delaware's dominance is <strong>coordination, not superiority</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>The honest cost</h3>
+        <p>You pay a registered agent, an annual <strong>franchise tax</strong>, and then <strong>foreign qualification</strong> in the state where you actually operate — two states for one company. If you're bootstrapping and never raising, incorporate at home and skip it. If you're raising institutional money, incorporate in Delaware: the friction of explaining an unusual entity to every investor's counsel costs more than the tax.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:34px 0 14px">QSBS — the tax rule worth structuring around</h3>
+    <p class="section-lede"><strong>Qualified Small Business Stock</strong> (Internal Revenue Code §1202) lets a non-corporate shareholder exclude capital gain on qualifying <strong>C-corporation</strong> stock from federal tax. For a founder whose net worth is concentrated in one exit, it is usually the single most valuable provision in the tax code — and it is unavailable to LLCs and S-corps entirely. The 2025 tax legislation reshaped it for stock issued <strong>after July 4, 2025</strong>.</p>
+
+    <div class="tiers">
+      <div class="tier"><div class="yrs">Held 3 years</div><div class="pct">50%</div><p>of gain excluded</p></div>
+      <div class="tier"><div class="yrs">Held 4 years</div><div class="pct">75%</div><p>of gain excluded</p></div>
+      <div class="tier full"><div class="yrs">Held 5+ years</div><div class="pct">100%</div><p>of gain excluded</p></div>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h3>What has to be true</h3>
+        <p>A <strong>domestic C-corporation</strong>. Stock acquired <strong>at original issuance</strong> — bought from another shareholder doesn't count. The company's aggregate gross assets stay under the statutory ceiling (raised to <strong>$75M</strong> for post-July 2025 stock, from $50M) both before and immediately after issuance. At least 80% of assets used in an active qualified business. And the exclusion is capped per company at the greater of <strong>$15M</strong> or 10× your basis.</p>
+      </div>
+      <div class="card">
+        <h3>Who is excluded by definition</h3>
+        <p>§1202 disqualifies a named list of service businesses — health, law, engineering, architecture, accounting, actuarial science, performing arts, <strong>consulting</strong>, athletics, financial services, brokerage. If your company drifts from product into services, you can lose eligibility without ever making a decision about it. One more reason to police the services line deliberately.</p>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <p><b>Three traps.</b> First: the portion of gain that <em>isn't</em> excluded at the 3- and 4-year tiers is taxed at a flat <strong>28%</strong>, higher than the ordinary long-term capital gains rate — an early exit can cost more than the headline percentage implies. Second: <strong>starting as an LLC and converting later</strong> restarts the holding clock at conversion and resets the baseline to fair market value at that moment, so value you already built sits outside the shelter. Third: <strong>some states don't conform</strong> and will tax the gain at full state rates regardless of the federal exclusion.</p>
+    </div>
+    <p class="section-lede" style="margin-top:14px">Thresholds and holding periods have changed twice in recent years and are indexed for inflation going forward. Treat the numbers above as the shape of the rule, not as filing advice — <strong>confirm current law with a tax advisor before you rely on any of it.</strong></p>
+
+    <h3 style="margin:34px 0 14px">The setup checklist</h3>
+    <div class="grid c2">
+      <div class="card">
+        <h3>Do these in order</h3>
+        <ul class="checklist">
+          <li><b>Incorporate as a C-corp from day one</b> if you intend to raise — don't plan to convert later.</li>
+          <li><b>Set par value low</b> ($0.0001); the default franchise tax calculation punishes high par values.</li>
+          <li><b>Issue founder stock immediately</b>, while the fair market value is still near zero.</li>
+          <li><b>File the 83(b) election within 30 days</b><span class="deadline">NO EXTENSIONS</span> of receiving restricted stock.</li>
+          <li><b>Put founders on vesting</b> — 4 years, 1-year cliff, including yourself.</li>
+          <li><b>Sign IP assignment</b> with every founder, employee and contractor, with prior-employer carve-outs made explicit.</li>
+          <li><b>Get an EIN</b> (free from the IRS), then a bank account, then payroll.</li>
+          <li><b>Get a 409A valuation</b> before issuing your first option.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What kills deals in diligence</h3>
+        <p>In rough order of frequency: <strong>unassigned IP</strong> — especially code written while employed elsewhere; a <strong>missed 83(b)</strong> creating a tax liability that grows with your success; <strong>handshake equity</strong> promised to an early contributor and never papered; ignored <strong>corporate formalities</strong>, which is what lets a court pierce the corporate veil; and options issued without a current 409A.</p>
+        <div class="example">All of these are cheap to fix in month one and expensive to fix in month thirty, under a signed term sheet, with a clock running.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-quote">
+  <p>"The paperwork is boring right up to the moment it's the only thing that matters."</p>
+  <span>Every founder who has been through diligence</span>
+</div>
+
+<!-- ================= STAGE 7: FUNDRAISING ================= -->
+<section id="raise">
+  <div class="wrap">
+    <div class="stage-tag"><span class="num">STAGE 07</span><span class="lab">Fundraising</span></div>
+    <h2>Rounds are milestones, not trophies.</h2>
+    <p class="section-lede">Each funding round exists to buy 18–24 months of runway to <strong>prove one specific thing</strong>. Raise for the milestone, not the maximum. (Bootstrapping — funding growth from revenue — is always a valid alternative; it trades speed for ownership.)</p>
+
+    <div class="rounds">
+      <div class="round">
+        <h4>Pre-seed</h4>
+        <div class="amt">~$100K – $1M</div>
+        <p>Often from angels, accelerators, friends & family. Team + prototype stage; conviction over evidence.</p>
+        <div class="proves"><b>Exists to prove</b> The founding team can build the thing and early users want it.</div>
+      </div>
+      <div class="round">
+        <h4>Seed</h4>
+        <div class="amt">~$1M – $5M</div>
+        <p>Institutional seed funds and angels. First real hires, first paying customers, design partners.</p>
+        <div class="proves"><b>Exists to prove</b> People pay for it, repeatedly — early product-market fit signals.</div>
+      </div>
+      <div class="round">
+        <h4>Series A</h4>
+        <div class="amt">~$8M – $25M</div>
+        <p>Venture firms lead; a board forms. Typically ~$1M+ ARR with strong retention and a repeatable sales motion.</p>
+        <div class="proves"><b>Exists to prove</b> The growth machine works — pour in money, more revenue comes out.</div>
+      </div>
+      <div class="round">
+        <h4>Series B and beyond</h4>
+        <div class="amt">~$25M+</div>
+        <p>Growth-stage capital. Scaling what already works: new markets, new products, bigger team.</p>
+        <div class="proves"><b>Exists to prove</b> Category leadership — the path to going public or a major acquisition.</div>
+      </div>
+    </div>
+
+    <div class="grid c2" style="margin-top:26px">
+      <div class="card">
+        <h3>Three terms that decide your ownership</h3>
+        <p><strong>Valuation</strong> — what the company is worth in the deal; it sets the price of your equity. <strong>Dilution</strong> — the ownership you give up each round (typically 15–25%). <strong>Cap table</strong> — the ledger of who owns what. Keep it clean: ambiguous ownership or IP kills deals faster than weak revenue.</p>
+      </div>
+      <div class="card">
+        <h3>What investors actually evaluate</h3>
+        <p>In rough order at early stage: <strong>team</strong> (can these people win?), <strong>market</strong> (is the prize big enough?), <strong>traction</strong> (is there proof?), <strong>moat</strong> (can they defend it?), and <strong>the deal</strong> (does the math work at this price?). Notice product is judged mostly through traction — evidence beats demos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section id="glossary">
+  <div class="wrap">
+    <div class="stage-tag"><span class="num">REFERENCE</span><span class="lab">Glossary</span></div>
+    <h2>Speak fluent startup.</h2>
+    <p class="section-lede">Every term you'll hear from investors, accelerators, and founder Twitter — defined in plain language — from incorporation paperwork to fundraising jargon. Search anything or filter by theme.</p>
+
+    <div class="glossary-tools">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="2"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="gloss-search" placeholder="Search terms… e.g. 'C-corp', '83(b)', 'NRR', 'moat'" aria-label="Search glossary">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    </div>
+    <div class="gloss-count" id="gloss-count"></div>
+    <div class="gloss-grid" id="gloss-grid"></div>
+    <div class="no-results" id="no-results">No terms match that search. Try a shorter word — or tell us what's missing.</div>
+
+    <div class="flash-zone">
+      <div class="flash-copy">
+        <h3>Test yourself.</h3>
+        <p>Flashcard mode pulls a random term from the glossary. Guess the definition, then click the card to flip it. Fluency comes from recall, not re-reading.</p>
+        <div class="flash-nav">
+          <button class="btn small primary" id="flash-next" type="button">New card</button>
+          <button class="btn small" id="flash-flip" type="button">Flip</button>
+        </div>
+      </div>
+      <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Flashcard — click to flip">
+        <div class="flash-inner">
+          <div class="flash-face front">
+            <h4 id="flash-term">Beachhead</h4>
+            <div class="tap">Click to reveal definition</div>
+          </div>
+          <div class="flash-face back">
+            <p id="flash-def"></p>
+            <div class="tap" style="color:#9aa3c4">Click for the term</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg class="logomark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="#161C30"/><path d="M5.5 19.5h5v-4h5v-4h5" stroke="#FBFBF7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="11.5" r="2.6" fill="#FFD84A"/><circle cx="10.5" cy="15.5" r="1.7" fill="#2743E0"/></svg>Foothold<span class="dot">.</span></div>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin:6px 0 14px">A founder's field guide</p>
+    <p><strong>Foothold</strong> is a free, <strong>open-source</strong> learning resource for anyone building something new. Single HTML file, no tracking, no sign-up, no build step — download it, fork it, host it anywhere.</p>
+    <p style="margin-top:12px"><strong>Not legal, tax, or financial advice.</strong> Definitions reflect common usage in the startup and venture ecosystem; norms vary by region and industry, so treat benchmarks as rules of thumb rather than rules. The incorporation and QSBS material describes <strong>United States</strong> law, which changes — the §1202 thresholds alone were revised in 2025 and are indexed for inflation going forward. Verify anything you plan to act on with a licensed attorney or tax advisor in your jurisdiction.</p>
+    <p style="margin-top:12px">Content licensed <strong>CC BY 4.0</strong> · Code licensed <strong>MIT</strong> · Contributions, corrections, and new glossary terms welcome.</p>
+  </div>
+</footer>
+
+<script>
+/* ============ accordion ============ */
+document.querySelectorAll('.acc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+});
+
+/* ============ napkin calculator ============ */
+const fmtMoney = v => {
+  if (v >= 1e9) return '$' + (v/1e9).toFixed(v >= 1e10 ? 0 : 1) + 'B';
+  if (v >= 1e6) return '$' + (v/1e6).toFixed(v >= 1e8 ? 0 : 1) + 'M';
+  return '$' + Math.round(v/1e3) + 'K';
+};
+const els = {
+  acc: document.getElementById('in-accounts'),
+  acv: document.getElementById('in-acv'),
+  sam: document.getElementById('in-sam'),
+  som: document.getElementById('in-som'),
+};
+function calc(){
+  const accounts = +els.acc.value * 1000;          // thousands of customers
+  const acv = +els.acv.value * 1000;               // $K
+  const samPct = +els.sam.value / 100;
+  const somPct = +els.som.value / 100;
+  const tam = accounts * acv;
+  const sam = tam * samPct;
+  const som = sam * somPct;
+  document.getElementById('out-accounts').textContent = accounts.toLocaleString();
+  document.getElementById('out-acv').textContent = '$' + (+els.acv.value) + 'K';
+  document.getElementById('out-sam').textContent = els.sam.value + '%';
+  document.getElementById('out-som').textContent = els.som.value + '%';
+  document.getElementById('amt-tam').textContent = fmtMoney(tam);
+  document.getElementById('amt-sam').textContent = fmtMoney(sam);
+  document.getElementById('amt-som').textContent = fmtMoney(som);
+  document.getElementById('bar-sam').style.width = Math.max(28, samPct*100) + '%';
+  document.getElementById('bar-som').style.width = Math.max(24, samPct*somPct*100) + '%';
+  const verdict = document.getElementById('verdict');
+  if (tam >= 1e9 && som >= 25e6) {
+    verdict.textContent = '✓ Venture-scale territory: TAM ' + fmtMoney(tam) + ' with a path to ' + fmtMoney(som) + ' — the kind of arithmetic VCs can underwrite.';
+    verdict.style.color = 'var(--ok)';
+  } else if (tam >= 1e9) {
+    verdict.textContent = 'Big market, thin capture: TAM clears $1B but SOM of ' + fmtMoney(som) + ' looks small. Raise price, widen the ICP, or explain the expansion path.';
+    verdict.style.color = 'var(--slate)';
+  } else {
+    verdict.textContent = 'TAM of ' + fmtMoney(tam) + ' is below the ~$1B bar most VCs use. Fine for a bootstrapped or lifestyle business — or find a bigger wedge.';
+    verdict.style.color = 'var(--slate)';
+  }
+}
+Object.values(els).forEach(el => el.addEventListener('input', calc));
+calc();
+
+/* ============ NRR simulator ============ */
+const nrrIn = document.getElementById('in-nrr');
+function nrrCalc(){
+  const r = +nrrIn.value / 100;
+  document.getElementById('nrr-val').textContent = nrrIn.value + '%';
+  const bars = document.getElementById('nrr-bars');
+  bars.innerHTML = '';
+  let v = 1;
+  const vals = [];
+  for (let y = 0; y <= 5; y++){ vals.push(v); v *= r; }
+  const maxV = Math.max(...vals, 1.2);
+  vals.forEach((val, y) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = Math.max(5, (val / maxV) * 100) + '%';
+    bar.style.background = y === 0 ? 'var(--slate)' : (val >= 1 ? 'var(--pen)' : '#C55A45');
+    bar.innerHTML = '<span>Y' + y + ' · $' + val.toFixed(2) + 'M</span>';
+    bars.appendChild(bar);
+  });
+  const y5 = vals[5];
+  document.getElementById('nrr-out').textContent = '$' + y5.toFixed(2) + 'M';
+  const verdict = document.getElementById('nrr-verdict');
+  if (+nrrIn.value >= 130) verdict.innerHTML = '<b style="color:var(--ok)">130%+ is elite.</b> Your customers alone ' + (y5/1).toFixed(1) + 'x the business in five years — every new sale is pure acceleration. This is the math behind "land and expand."';
+  else if (+nrrIn.value >= 110) verdict.innerHTML = '<b style="color:var(--pen)">Healthy.</b> Existing customers quietly compound while you sell. Investors read this as product-market fit they can measure.';
+  else if (+nrrIn.value >= 100) verdict.innerHTML = 'Break-even retention: expansion exactly offsets churn. Growth now depends entirely on new sales.';
+  else verdict.innerHTML = '<b style="color:#C55A45">Leaky bucket.</b> At ' + nrrIn.value + '%, you lose ' + Math.round((1-y5)*100) + '% of this cohort\'s revenue by year 5 — new sales must outrun the leak before you scale spend.';
+}
+nrrIn.addEventListener('input', nrrCalc);
+nrrCalc();
+
+/* ============ pitch deck builder ============ */
+const slides = [
+  {t:'Title & one-liner', h:'Company, tagline, contact', inc:['Company name + a one-sentence description a stranger repeats correctly','Your name, email, and the date','Optional: one striking stat or image that frames the story'], m:'A vague tagline ("AI-powered platform for synergy"). If the room can\'t repeat your one-liner, nothing after it lands.'},
+  {t:'Problem', h:'The pain, quantified', inc:['Who has the problem and how badly it hurts — in dollars, hours, or risk','Evidence: quotes, stats, or the ugly workaround people use today','Why current solutions fail structurally, not just cosmetically'], m:'Describing a mild inconvenience as a crisis. Investors sense inflated pain instantly — quantify or cut.'},
+  {t:'Solution', h:'What you do about it', inc:['The product in one clear sentence, then how it kills the problem','A screenshot, demo GIF, or before/after — show, don\'t describe','The "aha": the one thing that makes users say "finally"'], m:'Listing 15 features. A seed pitch sells one sharp knife, not a Swiss Army catalog.'},
+  {t:'Why now', h:'The window that just opened', inc:['The specific change of the last 18–36 months that makes this possible (tech, regulation, behavior, cost curve)','Why earlier attempts failed and why that reason expired','Why waiting is dangerous — who else could claim this'], m:'Skipping the slide entirely. "Why hasn\'t someone done this?" is guaranteed to be asked — answer before it\'s posed.'},
+  {t:'Market size', h:'TAM · SAM · SOM', inc:['Bottom-up math investors can check: accounts × price','Top-down source as a sanity check (name the source)','Your SOM tied to an actual capacity plan, not "1% of the market"'], m:'One giant top-down number and a hockey stick. Sophisticated investors probe bottom-up math first.'},
+  {t:'Product', h:'How it works', inc:['The user journey in 3–4 steps','What\'s live today vs. roadmap — be honest about the line','Any technical edge, explained so a non-engineer nods'], m:'A live demo that can fail on stage. Use recorded flows; keep the live demo for the follow-up meeting.'},
+  {t:'Traction', h:'Proof it\'s working', inc:['The strongest 2–3 numbers: revenue, growth rate, retention, signed pilots','A growth chart with labeled axes (up and to the right, honestly)','Logos, testimonials, or a waitlist if pre-revenue'], m:'Vanity metrics — cumulative sign-ups, app downloads, press mentions. Investors discount anything that only goes up.'},
+  {t:'Business model', h:'How you make money', inc:['Who pays, how much, how often (your pricing and ACV)','Unit economics: gross margin, CAC intuition, expansion logic','What you price against — the alternative\'s cost, not your costs'], m:'"We\'ll figure out monetization later." Even consumer decks need a credible theory of who eventually pays.'},
+  {t:'Competition', h:'The landscape, honestly', inc:['A real competitive matrix with the strongest incumbents included','Your durable advantage — the moat that survives copycats','How the status quo (spreadsheets, doing nothing) competes too'], m:'"We have no competition." It reads as either ignorance of the market or a market not worth entering.'},
+  {t:'Go-to-market', h:'How you\'ll reach buyers', inc:['Your wedge: the first narrow segment (beachhead) and why it\'s winnable','The channel that reaches them: sales, self-serve, partners, community','The expansion path: beachhead → adjacent segments'], m:'"We\'ll go viral" or "we\'ll do everything." A believable single channel beats five hypothetical ones.'},
+  {t:'Team', h:'Why you win', inc:['Founders with the one line that proves founder–market fit each','Key hires or advisors that fill obvious gaps','What you\'ve built or done together before'], m:'Ten logos and titles with no story. Investors want the unfair advantage, not the résumé.'},
+  {t:'The ask', h:'Raise, use, milestones', inc:['Amount raising and what it buys: 18–24 months of runway','3–4 concrete milestones the money achieves (the next round\'s proof)','Use of funds by category: team, product, go-to-market'], m:'Ending without an ask, or an ask untied to milestones. Name the number and what it proves.'},
+];
+const slidesEl = document.getElementById('slides');
+const done = new Set();
+let activeSlide = null;
+
+slides.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'slide-tile';
+  b.type = 'button';
+  b.innerHTML = '<div class="snum">SLIDE ' + String(i+1).padStart(2,'0') + '</div><h4>' + s.t + '</h4><div class="hint">' + s.h + '</div>';
+  b.addEventListener('click', () => openModal(i));
+  slidesEl.appendChild(b);
+});
+
+const modalBack = document.getElementById('modal-back');
+function openModal(i){
+  activeSlide = i;
+  const s = slides[i];
+  document.getElementById('modal-num').textContent = 'SLIDE ' + String(i+1).padStart(2,'0') + ' OF 12';
+  document.getElementById('modal-title').textContent = s.t;
+  document.getElementById('modal-include').innerHTML = s.inc.map(x => '<li>' + x + '</li>').join('');
+  document.getElementById('modal-mistake').textContent = s.m;
+  document.getElementById('modal-done').textContent = done.has(i) ? 'Mark as not drafted' : 'Mark as drafted';
+  modalBack.classList.add('show');
+}
+function closeModal(){ modalBack.classList.remove('show'); }
+document.getElementById('modal-close').addEventListener('click', closeModal);
+modalBack.addEventListener('click', e => { if (e.target === modalBack) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.getElementById('modal-done').addEventListener('click', () => {
+  if (done.has(activeSlide)) done.delete(activeSlide); else done.add(activeSlide);
+  refreshDeck(); closeModal();
+});
+document.getElementById('deck-reset').addEventListener('click', () => { done.clear(); refreshDeck(); });
+function refreshDeck(){
+  document.querySelectorAll('.slide-tile').forEach((el, i) => el.classList.toggle('done', done.has(i)));
+  document.getElementById('deck-count').textContent = done.size + ' / 12 drafted';
+  document.getElementById('deck-fill').style.width = (done.size/12*100) + '%';
+}
+
+/* ============ glossary ============ */
+const CATS = ['Setup','Sizing','Go-to-market','Metrics','Fundraising','Strategy','Building'];
+const terms = [
+  ['C-corporation','Setup','A company taxed as a separate entity from its owners. Profits are taxed at the corporate level, then again when distributed — <b>double taxation</b> — which is irrelevant to a startup that reinvests everything and exits by selling stock. The only structure institutional venture capital reliably buys.'],
+  ['Delaware C-corp','Setup','The default legal form for a venture-backed US startup: incorporated in Delaware, taxed as a C-corp. Chosen not for tax breaks but for <b>predictability</b> — 100+ years of corporate case law, a specialist business court, and standard financing documents that assume it.'],
+  ['LLC','Setup','Limited Liability Company — liability protection with <b>pass-through</b> taxation and flexible ownership. Excellent for cash-generating businesses whose owners want profits in hand. Structurally incompatible with venture funding, stock options, and QSBS.'],
+  ['S-corporation','Setup','A tax election, not an entity type: pass-through taxation with corporate form. Capped at 100 shareholders, one class of stock, US-resident individuals only — every one of those limits collides with a priced venture round.'],
+  ['Pass-through taxation','Setup','Profits (and losses) flow straight onto the owners\' personal returns via a <b>K-1</b>, with no entity-level tax. A benefit when the business distributes cash; a liability when investors need to avoid unwanted income in their own jurisdictions.'],
+  ['Certificate of Incorporation','Setup','The charter filed with the state that legally creates the corporation. Defines authorized shares, share classes, and rights. Amended at every priced round — the preferred stock terms live here, not in the term sheet.'],
+  ['Bylaws','Setup','The internal rulebook for running the corporation: board size, meeting mechanics, officer roles, voting procedure. Private document; the charter is the public one.'],
+  ['Authorized vs. issued shares','Setup','<b>Authorized</b> is the ceiling the charter permits; <b>issued</b> (or outstanding) is what actually exists in the hands of holders. Ownership percentages are computed on issued shares, usually fully diluted.'],
+  ['Par value','Setup','A nominal per-share value (typically $0.0001) with no economic meaning. It exists for legal and franchise-tax mechanics — set it low, since Delaware\'s default tax method punishes high par values.'],
+  ['Common vs. preferred stock','Setup','Founders and employees hold <b>common</b>. Investors buy <b>preferred</b>, which layers on liquidation preference, anti-dilution, and protective voting rights. Same company, materially different downside.'],
+  ['Registered agent','Setup','A person or service with a physical address in the state of incorporation, required to receive legal notices. A few hundred dollars a year; ignoring their mail is how default judgments happen.'],
+  ['Franchise tax','Setup','An annual fee for the privilege of being incorporated in a state, unrelated to profit. Delaware\'s default calculation produces alarming numbers — recompute using the <b>assumed par value capital</b> method and it usually drops to a few hundred dollars.'],
+  ['Foreign qualification','Setup','Registering your Delaware entity to do business in the state where you actually operate. "Foreign" means out-of-state, not overseas. Skipping it risks penalties and losing access to local courts.'],
+  ['Corporate formalities','Setup','Board consents, minutes, signed stock certificates, separate bank accounts. Sloppiness here is what lets a court <b>pierce the corporate veil</b> and reach personal assets — and it is the first thing diligence finds.'],
+  ['Operating agreement','Setup','The LLC equivalent of bylaws plus a shareholders agreement: who owns what, how profits are split, how decisions get made. Highly customizable, which is exactly why every LLC deal is bespoke and slow.'],
+  ['Profits interest','Setup','LLC equity compensation granting a share of <b>future</b> value only. Functional but unfamiliar — no ISOs, no clean strike price, and most engineers cannot price it. A quiet recruiting tax.'],
+  ['Vesting and cliff','Setup','Founder and employee equity earned over time — standard is 4 years with a 1-year <b>cliff</b> (nothing vests until month 12). Protects the company from a co-founder who leaves in month three owning a third of it.'],
+  ['83(b) election','Setup','A filing with the IRS within <b>30 days</b> of receiving restricted stock, electing to be taxed on today\'s near-zero value instead of as it vests. Missing the window creates a tax bill that grows with your success. No extensions, ever.'],
+  ['409A valuation','Setup','An independent appraisal of common stock fair market value, setting the option strike price. Required to issue options safely; refreshed annually or after a material event.'],
+  ['Option pool','Setup','Shares reserved for future employees, typically 10–20%. Investors often demand it be created <b>pre-money</b> — meaning founders, not the new investor, absorb the dilution. This is a negotiable line, not a law of nature.'],
+  ['ISO vs. NSO','Setup','Incentive Stock Options carry favorable tax treatment but only C-corps can issue them, only to employees. Non-Qualified Stock Options are taxed as income at exercise and can go to advisors and contractors.'],
+  ['QSBS (Section 1202)','Setup','A US tax provision that can exclude a large share of the gain on qualifying <b>C-corp</b> stock held long enough. Available only to C-corporations — the single largest personal-wealth argument for incorporating rather than forming an LLC. Rules and thresholds changed recently; verify current law with a tax advisor.'],
+  ['IP assignment','Setup','The agreement transferring all work product and inventions to the company, signed by every founder, employee, and contractor. Unassigned IP — especially from a prior employer — is the most common deal-killer in diligence.'],
+  ['Conversion (LLC to C-corp)','Setup','Turning an existing LLC into a corporation before raising. Routine but not free: legal cost, a new fair-market baseline, and a QSBS holding clock that starts at conversion rather than at founding.'],
+  ['Delaware flip','Setup','Restructuring a non-US company so a new Delaware parent sits on top of the original entity, which becomes a subsidiary. The usual price of admission for US venture money — cheaper before the cap table gets complicated.'],
+  ['Blocker / UBTI / ECI','Setup','The tax reasons funds refuse pass-through entities: LLC income can create <b>UBTI</b> for tax-exempt limited partners and <b>ECI</b> (US-source income and filing obligations) for foreign ones. C-corp stock blocks both by design.'],
+  ['EIN','Setup','Employer Identification Number — the company\'s federal tax ID. Needed before a bank account, payroll, or any contract can happen. Free from the IRS; never pay a service for it.'],
+  ['TAM','Sizing','Total Addressable Market — annual revenue if you captured <b>100% of everyone</b> who could plausibly ever buy. Answers: is this venture-scale at all?'],
+  ['SAM','Sizing','Serviceable Addressable Market — the slice of TAM your <b>actual product, channels, and geography</b> can serve. Answers: how big can this company get?'],
+  ['SOM','Sizing','Serviceable Obtainable Market — what you can <b>realistically win in 3–5 years</b> given competition and capacity. Must trace to a plan, not a percentage.'],
+  ['Top-down sizing','Sizing','Starting from an analyst\'s market figure and slicing down to your segment. Fast and citable, but invites the lazy "we just need 1%" claim. Use as a sanity check.'],
+  ['Bottom-up sizing','Sizing','Counting qualifying customers and multiplying by a realistic price: <b>accounts × ACV</b>. The method investors trust most because every input can be checked.'],
+  ['Value-pool sizing','Sizing','Sizing the economic value you create and claiming a share of it. Great for narrative and brand-new markets; weakest standing alone.'],
+  ['Triangulation','Sizing','Showing that two or more independent sizing methods land in the same range — so your plan never depends on the biggest number.'],
+  ['CAGR','Sizing','Compound Annual Growth Rate — the smoothed yearly growth between two values. 26% CAGR ≈ doubling roughly every three years.'],
+  ['Headroom','Sizing','The gap between current market penetration and the addressable maximum — the room left to grow.'],
+  ['Vertical','Go-to-market','An industry slice (trucking, dental, restaurants). Vertical software is built for one industry\'s workflows; <b>horizontal</b> software works across all of them.'],
+  ['Wedge','Go-to-market','The first narrow use case that gets you into a market — the thin end that opens the door before you expand.'],
+  ['Beachhead','Go-to-market','The first segment you fully <b>win and defend</b> before expanding to adjacent ones (a D-Day metaphor). A wedge enters; a beachhead is held.'],
+  ['ICP','Go-to-market','Ideal Customer Profile — a precise description of the customer most likely to buy, succeed, and expand. Sharp ICPs make markets countable.'],
+  ['GTM','Go-to-market','Go-To-Market — the whole plan for reaching buyers: positioning, pricing, channels, and sales motion.'],
+  ['Land-and-expand','Go-to-market','Enter an account with one small use case, then grow revenue by adding users, teams, and volume. Measured by NRR.'],
+  ['PLG','Go-to-market','Product-Led Growth — individual users adopt a free or cheap tier and pull the product into their company, versus selling to executives first.'],
+  ['Design partner','Go-to-market','An early customer who co-develops the product with you: real problems and feedback in exchange for influence and discounts.'],
+  ['Reference customer','Go-to-market','A customer willing to publicly vouch for you to prospects and investors. Early enterprise deals are largely won on references.'],
+  ['Channel partner','Go-to-market','A third party that sells or resells your product — marketplaces, integrators, complementary vendors.'],
+  ['Long tail','Go-to-market','The huge population of small customers who are individually tiny but collectively enormous — reachable only with low-touch, productized offerings.'],
+  ['Positioning','Go-to-market','The specific place you claim in the buyer\'s mind: what you are, who it\'s for, and what you\'re the only one to do.'],
+  ['ARR','Metrics','Annual Recurring Revenue — subscription revenue normalized to a yearly figure. The core measure of a software company\'s scale.'],
+  ['ACV','Metrics','Annual Contract Value — what one customer pays per year. ACV dictates your sales motion: low ACV needs self-serve; high ACV supports sales teams.'],
+  ['NRR','Metrics','Net Revenue Retention — revenue from last year\'s customers today, including expansion and churn. Above 100% means the base grows with zero new sales; 130% is elite.'],
+  ['Churn','Metrics','Customers or revenue lost over a period. The silent killer: high churn means pouring water into a leaky bucket.'],
+  ['CAC','Metrics','Customer Acquisition Cost — total sales and marketing spend to win one customer. <b>CAC payback</b> is the months of gross profit needed to recover it (healthy: under 18).'],
+  ['Gross margin','Metrics','Revenue minus the cost of delivering it. Software runs 75–85%; services 30–45%. High margin means growth funds itself.'],
+  ['Unit economics','Metrics','The profit math of a single customer or transaction: price, margin, CAC, payback, retention. If one unit loses money, scale multiplies the loss.'],
+  ['Burn rate','Metrics','Cash lost per month. <b>Runway</b> is months until zero: cash ÷ burn. Raise when 6+ months remain — never at empty.'],
+  ['MRR','Metrics','Monthly Recurring Revenue — ARR\'s monthly sibling; the natural unit for early-stage companies.'],
+  ['Take-rate','Metrics','The percentage a marketplace or platform keeps from transactions flowing through it.'],
+  ['North-star metric','Metrics','The single number that best captures the value you deliver — the one the whole team optimizes.'],
+  ['Pre-seed / Seed','Fundraising','The earliest rounds (~$100K–$5M): pre-seed proves the team can build it; seed proves people pay for it.'],
+  ['Series A / B','Fundraising','Scale rounds: A (~$8–25M) funds a proven growth machine; B and beyond fund category leadership.'],
+  ['Valuation','Fundraising','What the company is worth in a financing — it sets the price of the equity you sell.'],
+  ['Dilution','Fundraising','The ownership percentage founders give up in each round, typically 15–25% per priced round.'],
+  ['Cap table','Fundraising','The ledger of who owns what equity. A "clean" cap table — clear ownership, assigned IP — is a prerequisite for institutional money.'],
+  ['SAFE','Fundraising','Simple Agreement for Future Equity — a common early-stage instrument: money now, shares later at the next priced round\'s terms.'],
+  ['Term sheet','Fundraising','The non-binding summary of a proposed investment\'s key terms — valuation, board seats, rights. Signing one starts diligence.'],
+  ['Due diligence','Fundraising','The investor\'s verification phase: financials, contracts, code, references. Surprises here kill deals; disclose early.'],
+  ['Runway','Fundraising','Months of operation the bank balance buys at current burn. Each raise should buy 18–24 months to the next milestone.'],
+  ['Traction','Fundraising','Concrete evidence of demand — revenue, growth rate, retention, signed pilots. The strongest slide in any deck.'],
+  ['Bootstrapping','Fundraising','Funding growth from revenue instead of investors. Slower, but founders keep ownership and control.'],
+  ['Comparable ("comp")','Fundraising','A similar company used as evidence of what\'s possible and how to value yours.'],
+  ['Pattern-matching','Fundraising','Investors recognizing setups that resemble past winners — teams, markets, and models they\'ve seen succeed before.'],
+  ['Moat','Strategy','A durable advantage that keeps competitors from copying you once you\'ve proven the market: network effects, switching costs, proprietary data, brand.'],
+  ['Flywheel','Strategy','A self-reinforcing loop that compounds: more usage → better product/data → more customers → more usage.'],
+  ['Network effects','Strategy','The product gets more valuable as more people use it — the strongest moat when real.'],
+  ['Switching costs','Strategy','The pain of leaving: migrated data, trained teams, integrated workflows. High switching costs make revenue durable.'],
+  ['System of record','Strategy','The authoritative platform where an activity officially lives. Becoming one creates the deepest switching costs.'],
+  ['Why now','Strategy','The specific recent change (technology, regulation, behavior, cost) that makes the idea possible today when it wasn\'t before. Every great pitch has one.'],
+  ['Incumbent','Strategy','An established player already occupying the market. Their strength is distribution; their weakness is whatever their business model forbids.'],
+  ['Whitespace','Strategy','Market territory no current vendor addresses — the gaps a new entrant can claim.'],
+  ['First-mover advantage','Strategy','The edge from being early — real only when being early builds a compounding asset (data, network, brand). Otherwise fast followers win.'],
+  ['Founder–market fit','Strategy','Your unfair advantage in this specific market: industry years, rare skill, existing buyer relationships, or lived experience of the problem.'],
+  ['MVP','Building','Minimum Viable Product — the smallest thing that tests your riskiest assumption with real users. Viable means it delivers value, not that it\'s tiny.'],
+  ['Concierge MVP','Building','Delivering the service manually behind the scenes before writing software — the cheapest way to test if anyone wants the outcome.'],
+  ['Pivot','Building','A structured change of strategy — new customer, problem, or model — based on what you learned, while keeping what worked.'],
+  ['PMF','Building','Product-Market Fit — the point where the market pulls the product: users return, renew, and refer without heroics. You mostly feel it in retention.'],
+  ['Kill criteria','Building','Pre-agreed evidence thresholds that trigger a pivot or shutdown of a hypothesis — set before the experiment, while you\'re still objective.'],
+  ['Hypothesis-driven building','Building','Writing every assumption as a testable statement, running the cheapest experiment that could falsify it, and letting evidence decide.'],
+  ['POC / pilot','Building','Proof of concept — a small paid trial that proves value in one customer\'s real environment before a full contract.'],
+  ['Iteration loop','Building','Build → measure → learn, repeated fast. Speed of learning, not speed of building, is the early-stage advantage.'],
+  ['NPS','Building','Net Promoter Score — would users recommend you? A rough proxy for love; 40+ is strong in B2B.'],
+  ['Services gravity','Building','The pull toward custom consulting work because it pays now — at the cost of building a scalable product. Cap it deliberately.'],
+];
+
+const grid = document.getElementById('gloss-grid');
+const chipsEl = document.getElementById('chips');
+let activeCat = 'All';
+['All', ...CATS].forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (c === 'All' ? ' on' : '');
+  b.type = 'button';
+  b.textContent = c;
+  b.addEventListener('click', () => {
+    activeCat = c;
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.textContent === c));
+    renderGloss();
+  });
+  chipsEl.appendChild(b);
+});
+const searchIn = document.getElementById('gloss-search');
+searchIn.addEventListener('input', renderGloss);
+
+function renderGloss(){
+  const q = searchIn.value.trim().toLowerCase();
+  grid.innerHTML = '';
+  let n = 0;
+  terms.forEach(([t, c, d]) => {
+    if (activeCat !== 'All' && c !== activeCat) return;
+    if (q && !(t.toLowerCase().includes(q) || d.toLowerCase().includes(q))) return;
+    n++;
+    const el = document.createElement('div');
+    el.className = 'term';
+    el.innerHTML = '<h4>' + t + ' <span class="cat">' + c + '</span></h4><p>' + d + '</p>';
+    grid.appendChild(el);
+  });
+  document.getElementById('gloss-count').textContent = n + ' of ' + terms.length + ' terms';
+  document.getElementById('no-results').style.display = n ? 'none' : 'block';
+}
+renderGloss();
+
+/* ============ flashcards ============ */
+const card = document.getElementById('flashcard');
+const stripTags = s => s.replace(/<[^>]+>/g, '');
+let currentIdx = -1;
+function newCard(){
+  card.classList.remove('flipped');
+  let i;
+  do { i = Math.floor(Math.random() * terms.length); } while (i === currentIdx);
+  currentIdx = i;
+  setTimeout(() => {
+    document.getElementById('flash-term').textContent = terms[i][0];
+    document.getElementById('flash-def').textContent = stripTags(terms[i][2]);
+  }, card.classList.contains('flipped') ? 250 : 0);
+  document.getElementById('flash-term').textContent = terms[i][0];
+  document.getElementById('flash-def').textContent = stripTags(terms[i][2]);
+}
+card.addEventListener('click', () => card.classList.toggle('flipped'));
+card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }});
+document.getElementById('flash-flip').addEventListener('click', () => card.classList.toggle('flipped'));
+document.getElementById('flash-next').addEventListener('click', newCard);
+newCard();
+</script>
+</body>
+</html>
